@@ -10,6 +10,7 @@ public class CarMovment : MonoBehaviour {
     public float steeringRange = 30f;
     public float steeringRangeAtMaxSpeed = 10f;
     public float centreOfGravityOffset = -1f;
+    public float handBrakeTorque = 4000f;
 
     Rigidbody rigidbody;
 
@@ -50,6 +51,8 @@ public class CarMovment : MonoBehaviour {
         // Determine if the player is accelerating or trying to reverse
         bool isAccelerating = Mathf.Sign(vInput) == Mathf.Sign(forwardSpeed);
 
+        bool isBreaking = Input.GetKey(KeyBindManager.getKeyCode("handbreak"));
+
         foreach (Wheel wheel in wheels) {
             if (wheel.steerable) {
                 wheel.wheelCollider.steerAngle = hInput * currentSteerRange;
@@ -63,6 +66,9 @@ public class CarMovment : MonoBehaviour {
             else {
                 wheel.wheelCollider.motorTorque = 0f;
                 wheel.wheelCollider.brakeTorque = Mathf.Abs(vInput) * brakeTorque;
+            }
+            if (isBreaking) {
+                wheel.wheelCollider.brakeTorque = handBrakeTorque;
             }
         }
     }

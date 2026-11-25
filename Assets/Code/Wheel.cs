@@ -27,7 +27,7 @@ public class Wheel : MonoBehaviour {
         wheelModel.transform.rotation = Quaternion.Euler(
             rotation.eulerAngles.x,
             rotation.eulerAngles.y,
-            90
+            90 + rotation.eulerAngles.z
             );
         print(rotation);
     }

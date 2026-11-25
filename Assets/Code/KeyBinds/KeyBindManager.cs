@@ -7,7 +7,8 @@ public static class KeyBindManager {
         new KeyBind(KeyCode.W, "accelerat"),
         new KeyBind(KeyCode.S, "break"),
         new KeyBind(KeyCode.A, "left"),
-        new KeyBind(KeyCode.D, "right")
+        new KeyBind(KeyCode.D, "right"),
+        new KeyBind(KeyCode.Space, "handbreak")
     };
 
     public static List<KeyBind> GetKeyBinds() {
