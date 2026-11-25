@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Wheel : MonoBehaviour {
@@ -21,9 +22,14 @@ public class Wheel : MonoBehaviour {
     // Update is called once per frame
     void Update() {
         wheelCollider.GetWorldPose(out position, out rotation);
+
         wheelModel.transform.position = position;
-        wheelModel.transform.eulerAngles = rotation.eulerAngles;
-        print(rotation.eulerAngles);
-        print(position);
+        wheelModel.transform.rotation = Quaternion.Euler(
+            rotation.eulerAngles.x,
+            rotation.eulerAngles.y,
+            90
+            );
+        print(rotation);
     }
+    //new Vector3(rotation.x, wheelCollider.steerAngle, 0);
 }
