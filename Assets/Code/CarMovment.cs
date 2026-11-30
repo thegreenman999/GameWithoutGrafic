@@ -7,10 +7,16 @@ public class CarMovment : MonoBehaviour {
     public float motorTorque = 2000f;
     public float brakeTorque = 2000f;
     public float maxSpeed = 20f;
-    public float steeringRange = 30f;
-    public float steeringRangeAtMaxSpeed = 10f;
+    
     public float centreOfGravityOffset = -1f;
     public float handBrakeTorque = 4000f;
+
+    [Header("Stering")]
+    public float steeringRange = 30f;
+    public float steeringRangeAtMaxSpeed = 10f;
+    public float steeringChangeValue = 0.2f;
+
+    private float steeringValue = 0f;
 
     Rigidbody rigidbody;
 
@@ -74,16 +80,35 @@ public class CarMovment : MonoBehaviour {
     }
 
 
-    private int getSteering() {
-        if (Input.GetKey(KeyBindManager.getKeyCode("left"))) {
-            return -1;
+    private float getSteering() {
+        if (Input.GetKey(KeyBindManager.getKeyCode("right"))) {
+            steeringValue += steeringChangeValue;
+            if (steeringValue > 1) {
+                steeringValue = 1;
+            }
         }
-        else if (Input.GetKey(KeyBindManager.getKeyCode("right"))) {
-            return  1;
+        else if (Input.GetKey(KeyBindManager.getKeyCode("left"))) {
+            steeringValue -= steeringChangeValue;
+            if (steeringValue < -1) {
+                steeringValue = -1;
+            }
         }
         else {
-            return 0;
+            if (steeringValue < 0) {
+                if (steeringValue > -0.1) {
+                    steeringValue = -steeringChangeValue;
+                }
+                steeringValue += steeringChangeValue;
+            }
+            else if (steeringValue > 0) {
+                if (steeringValue > 0.1) {
+                    steeringValue = steeringChangeValue;
+                }
+                steeringValue -= steeringChangeValue;
+            }
+
         }
+        return steeringValue;
     }
 
     private int getAcceleration() {
@@ -96,5 +121,10 @@ public class CarMovment : MonoBehaviour {
         else {
             return 0;
         }
+    }
+
+
+    private void OnValidate() {
+        steeringChangeValue = Mathf.Clamp(steeringChangeValue, 0, float.MaxValue);
     }
 }
