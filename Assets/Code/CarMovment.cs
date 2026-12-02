@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class CarMovment : MonoBehaviour {
@@ -58,7 +59,7 @@ public class CarMovment : MonoBehaviour {
         bool isAccelerating = Mathf.Sign(vInput) == Mathf.Sign(forwardSpeed);
 
         bool isBreaking = Input.GetKey(KeyBindManager.getKeyCode("handbreak"));
-
+        
         foreach (Wheel wheel in wheels) {
             if (wheel.steerable) {
                 wheel.wheelCollider.steerAngle = hInput * currentSteerRange;

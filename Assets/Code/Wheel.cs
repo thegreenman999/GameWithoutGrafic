@@ -29,7 +29,6 @@ public class Wheel : MonoBehaviour {
             rotation.eulerAngles.y,
             90 + rotation.eulerAngles.z
             );
-        print(rotation);
     }
     //new Vector3(rotation.x, wheelCollider.steerAngle, 0);
 }
