@@ -13,7 +13,7 @@ public class SettingsMeny : MonoBehaviour {
     Button backButton;
 
     [SerializeField]
-    GameObject pauseMeny; 
+    GameObject startMeny; 
 
 
 
@@ -35,7 +35,7 @@ public class SettingsMeny : MonoBehaviour {
 
     void back() {
         gameObject.SetActive(false);
-        pauseMeny.SetActive(true);
+        startMeny.SetActive(true);
     }
 
 }

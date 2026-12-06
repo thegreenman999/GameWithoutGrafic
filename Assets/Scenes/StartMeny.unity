@@ -996,10 +996,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d173ec20439597044b426a870d95c65b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scrollviewObject: {fileID: 1711830584}
+  scrollviewObject: {fileID: 2012432651}
   keybindButtonPrefab: {fileID: 233833498290070486, guid: 7d9a9a26e38e4ba47b809da19fac0a54, type: 3}
   backButton: {fileID: 1350176875}
-  pauseMeny: {fileID: 1479890596}
+  startMeny: {fileID: 1479890596}
 --- !u!114 &1269255565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1377,7 +1377,7 @@ RectTransform:
   m_Father: {fileID: 1623273786}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.9999999}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1535,6 +1535,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 137cc2353cc645b449e237c15e563973, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startButton: {fileID: 1828864012}
+  settingsButton: {fileID: 776107794}
+  settingsMeny: {fileID: 1269255563}
 --- !u!1 &1623273785
 GameObject:
   m_ObjectHideFlags: 0
@@ -2071,7 +2074,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00006789812}
+  m_AnchoredPosition: {x: 0, y: -0.000033332108}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1660057539 &9223372036854775807
