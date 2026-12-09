@@ -29,6 +29,7 @@ public class SettingsMeny : MonoBehaviour {
             keyBindButton.gameObject.transform.SetParent(scrollviewObject, false);
 
             keyBindButton.init(keyBind);
+
             index++;
         }
     } 
@@ -36,12 +37,6 @@ public class SettingsMeny : MonoBehaviour {
     void back() {
         gameObject.SetActive(false);
         startMeny.SetActive(true);
-    }
-
-    private void OnApplicationQuit() {
-        foreach (KeyBind key in KeyBindManager.GetKeyBinds()) {
-            
-        }
     }
 
 }

@@ -43,6 +43,7 @@ public static class KeyBindManager {
         foreach (KeyBind keyBind in keybinds) {
             if (keyBind.getName().Equals(key)) {
                 keyBind.setBind(keyCode);
+                PlayerPrefs.SetInt(keyBind.getName(), (int) keyBind.getBind());
                 break;
             }
         }

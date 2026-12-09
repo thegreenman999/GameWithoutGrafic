@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.VisualScripting;
+using UnityEngine;
 
 public class KeyBind {
     private KeyCode defaltKey;
@@ -7,13 +8,21 @@ public class KeyBind {
 
     private string keyName = "";
 
-    public KeyBind(KeyCode keyCode, string keyName) {
-        this.defaltKey = keyCode;
-        this.keybind = keyCode;
+    public KeyBind(KeyCode defaltKeyCode, string keyName) {
+        this.defaltKey = defaltKeyCode;
+        if (PlayerPrefs.HasKey(keyName)) { 
+            KeyCode keyCode = (KeyCode) PlayerPrefs.GetInt(keyName);
+            keybind = keyCode;
+        }
+        else {
+            keybind = defaltKeyCode;
+        }
         this.keyName = keyName;
     }
 
     public void setBind(KeyCode key) {
+        PlayerPrefs.SetInt(keyName, (int)key);
+        PlayerPrefs.Save();
         keybind = key;
     }
 
