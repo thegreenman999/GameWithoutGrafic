@@ -31,7 +31,7 @@ public class SettingsMeny : MonoBehaviour {
             keyBindButton.init(keyBind);
             index++;
         }
-    }
+    } 
 
     void back() {
         gameObject.SetActive(false);

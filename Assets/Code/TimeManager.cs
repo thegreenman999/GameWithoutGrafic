@@ -24,6 +24,10 @@ public class TimeManager : MonoBehaviour {
             return;
         }
 
+        if (GameManager.hasRaceEnded()) {
+            return;
+        }
+
         
         float timesekunds = Time.deltaTime * 1000;
         time += (long) timesekunds;
