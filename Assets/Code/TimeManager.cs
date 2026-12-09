@@ -33,6 +33,8 @@ public class TimeManager : MonoBehaviour {
         time += (long) timesekunds;
 
         timeText.text = formatTime();
+
+        
     }
 
     public String formatTime() {

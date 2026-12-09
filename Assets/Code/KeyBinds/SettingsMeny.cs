@@ -38,4 +38,10 @@ public class SettingsMeny : MonoBehaviour {
         startMeny.SetActive(true);
     }
 
+    private void OnApplicationQuit() {
+        foreach (KeyBind key in KeyBindManager.GetKeyBinds()) {
+            
+        }
+    }
+
 }

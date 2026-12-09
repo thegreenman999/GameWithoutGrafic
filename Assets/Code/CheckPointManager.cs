@@ -1,8 +1,14 @@
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
 using UnityEngine;
 
 public class CheckPointManager : MonoBehaviour {
 
     private int nextCheckpointIndex = 1;
+
+    [SerializeField]
+    List<Checkpoint> checkpoints;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
@@ -27,15 +33,27 @@ public class CheckPointManager : MonoBehaviour {
 
         int index = checkpoint.getIndex();
 
+        GameManager gameManager = FindFirstObjectByType<GameManager>();
+
         if (nextCheckpointIndex == index) {
             nextCheckpointIndex++;
-            print(nextCheckpointIndex);
-            return;
         }
-        // TODO: handle if misst a checkpoint
+        // handle if misst a checkpoint
+        gameManager.MissingCheckpointDisplay(checkCheckpoint(checkpoint));
+
     }
 
     public int getNextCheckpoint() {
         return nextCheckpointIndex;
+    }
+
+    private bool checkCheckpoint(Checkpoint checkpoint) {
+        if (checkpoint == checkpoints.ElementAt<Checkpoint>(0)) {
+            checkpoints.RemoveAt(0);
+            return false;
+        }
+        else {
+            return true;
+        }
     }
 }

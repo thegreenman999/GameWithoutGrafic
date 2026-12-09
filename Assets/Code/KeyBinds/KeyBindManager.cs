@@ -47,6 +47,5 @@ public static class KeyBindManager {
             }
         }
     }
-    
 
 }

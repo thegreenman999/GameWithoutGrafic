@@ -539,6 +539,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkpointsText: {fileID: 1605074809}
+  missingCheckpoint: {fileID: 1707012150}
 --- !u!1 &823605060
 GameObject:
   m_ObjectHideFlags: 0

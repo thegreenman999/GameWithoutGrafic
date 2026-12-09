@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Collections.Generic;
+using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 
@@ -5,6 +8,9 @@ public class GameManager : MonoBehaviour {
 
     [SerializeField]
     private TMP_Text checkpointsText;
+
+    [SerializeField]
+    private TMP_Text missingCheckpoint;
 
     private static bool raceStarted = false;
     private static bool raceEnded = false;
@@ -42,6 +48,10 @@ public class GameManager : MonoBehaviour {
         FinishLine finish = FindFirstObjectByType<FinishLine>();
 
         checkpointsText.text = checkPointManager.getNextCheckpoint() + "/" + finish.getIndex();
+    }
+
+    public void MissingCheckpointDisplay(bool enable) {
+        missingCheckpoint.gameObject.SetActive(enable);
     }
 
 }
