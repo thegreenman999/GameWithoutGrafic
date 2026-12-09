@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour {
 
         raceEnded = true;
         Time.timeScale = 0;
+        FindFirstObjectByType<TimeManager>().saveTime();
     }
 
     private void Update() {

@@ -8,7 +8,7 @@ public class TimeManager : MonoBehaviour {
     [SerializeField]
     private TMP_Text timeText;
 
-    private long time;
+    private int time;
 
     private void Awake() {
 
@@ -30,7 +30,7 @@ public class TimeManager : MonoBehaviour {
 
         
         float timesekunds = Time.deltaTime * 1000;
-        time += (long) timesekunds;
+        time += (int) timesekunds;
 
         timeText.text = formatTime();
 
@@ -39,5 +39,15 @@ public class TimeManager : MonoBehaviour {
 
     public String formatTime() {
         return time/1000f + "";
+    }
+
+    public void saveTime() {
+        if (PlayerPrefs.HasKey("Highscore")) {
+            if (PlayerPrefs.GetInt("Highscore") < time) {
+                PlayerPrefs.SetInt("Highscore", time);
+                return;
+            }         
+        }
+        PlayerPrefs.SetInt("Highscore", time);
     }
 }
