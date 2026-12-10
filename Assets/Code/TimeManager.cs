@@ -32,12 +32,12 @@ public class TimeManager : MonoBehaviour {
         float timesekunds = Time.deltaTime * 1000;
         time += (int) timesekunds;
 
-        timeText.text = formatTime();
+        timeText.text = formatTime(time);
 
         
     }
 
-    public String formatTime() {
+    public static String formatTime(int time) {
         return time/1000f + "";
     }
 

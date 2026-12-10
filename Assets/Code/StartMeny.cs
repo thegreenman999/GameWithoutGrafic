@@ -12,6 +12,9 @@ public class StartMeny : MonoBehaviour {
     [SerializeField]
     GameObject settingsMeny;
 
+    [SerializeField]
+    GameObject selectMapMeny;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
         startButton.onClick.AddListener(start);
@@ -20,8 +23,8 @@ public class StartMeny : MonoBehaviour {
 
 
     void start() {
-        SceneManager.LoadScene("GravalRoad", LoadSceneMode.Single);
-        SceneManager.LoadScene("GameUI", LoadSceneMode.Additive);
+        gameObject.SetActive(false);
+        selectMapMeny.SetActive(true);
     }
 
     void setttings() {
