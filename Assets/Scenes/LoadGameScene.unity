@@ -624,6 +624,8 @@ MonoBehaviour:
   maps:
   - mapName: GravelRoad
     mapSceneName: GravalRoad
+  - mapName: TestMap
+    mapSceneName: SampleScene
 --- !u!1 &1744133319
 GameObject:
   m_ObjectHideFlags: 0

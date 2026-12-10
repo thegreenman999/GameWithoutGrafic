@@ -1131,6 +1131,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   backButton: {fileID: 338800744}
   selectMapButton: {fileID: 968198605}
+  nextMapButton: {fileID: 2136320081}
+  previosMapButton: {fileID: 127624560}
   startMeny: {fileID: 1479890596}
   highscoreText: {fileID: 100321223}
   image: {fileID: 342499919}
@@ -1305,7 +1307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.4870519, g: 0.3363197, b: 0.59748423, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

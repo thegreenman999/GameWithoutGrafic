@@ -12,6 +12,12 @@ public class MapSelection : MonoBehaviour {
     Button selectMapButton;
 
     [SerializeField]
+    Button nextMapButton;
+
+    [SerializeField]
+    Button previosMapButton;
+
+    [SerializeField]
     GameObject startMeny;
 
     [SerializeField]
@@ -25,7 +31,16 @@ public class MapSelection : MonoBehaviour {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
         backButton.onClick.AddListener(back);
-        selectMapButton.onClick.AddListener(start);
+        selectMapButton.onClick.AddListener(startRace);
+        nextMapButton.onClick.AddListener(loadNextMap);
+        previosMapButton.onClick.AddListener(loadPreviosMap);
+
+        if (mapIndex == Maps.GetMaps().Count - 1) {
+            nextMapButton.interactable = false;
+        }
+        if (mapIndex - 1 == -1) {
+            previosMapButton.interactable = false;
+        }
     }
 
     // Update is called once per frame
@@ -53,13 +68,52 @@ public class MapSelection : MonoBehaviour {
         highscoreText.text = highscoreTime;
     }
 
+    void loadNextMap() {
+        if (mapIndex + 1 == Maps.GetMaps().Count) {
+            nextMapButton.interactable = false;
+            return;
+        }
+        mapIndex++;
+        loadMap(mapIndex);
+
+        if (mapIndex == Maps.GetMaps().Count -1) {
+            nextMapButton.interactable = false;
+        }
+        print(mapIndex);
+        if (mapIndex - 1 == -1) {
+            previosMapButton.interactable = false;
+        }
+        else {
+            previosMapButton.interactable = true;
+        }
+    }
+
+    void loadPreviosMap() {
+        if (mapIndex - 1 == -1) {
+            nextMapButton.interactable = false;
+            return;
+        }
+        mapIndex--;
+        loadMap(mapIndex);
+
+        if (mapIndex == Maps.GetMaps().Count - 1) {
+            nextMapButton.interactable = false;
+        }
+        else {
+            nextMapButton.interactable = true;
+        }
+        if (mapIndex - 1 == -1) {
+            previosMapButton.interactable = false;
+        }
+    }
+
     void back() {
         gameObject.SetActive(false);
         startMeny.SetActive(true);
     }
 
-    void start() {
-        SceneManager.LoadScene("GravalRoad", LoadSceneMode.Single);
+    void startRace() {
+        SceneManager.LoadScene(Maps.GetMaps()[mapIndex].getMapSceneName(), LoadSceneMode.Single);
         SceneManager.LoadScene("GameUI", LoadSceneMode.Additive);
     }
 }
