@@ -67,7 +67,7 @@ public class MapSelection : MonoBehaviour {
         // Checks if the map has a best time
         if (PlayerPrefs.HasKey(mapData.getMapBestTimeName())) {
             // Gets the best time
-            highscoreTime = TimeManager.formatTime(PlayerPrefs.GetInt("Highscore"));
+            highscoreTime = TimeManager.formatTime(PlayerPrefs.GetInt(mapData.getMapBestTimeName()));
         }
         else {
             // else sets the text to --
@@ -134,6 +134,7 @@ public class MapSelection : MonoBehaviour {
     // starts the selected map
     void startRace() {
         SceneManager.LoadScene(Maps.GetMaps()[mapIndex].getMapSceneName(), LoadSceneMode.Single);
+        PlayerPrefs.SetString("currentMap", Maps.GetMaps()[mapIndex].getMapSceneName());
         SceneManager.LoadScene("GameUI", LoadSceneMode.Additive);
     }
 }

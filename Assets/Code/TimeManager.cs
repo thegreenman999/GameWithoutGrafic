@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TimeManager : MonoBehaviour {
 
@@ -42,12 +43,15 @@ public class TimeManager : MonoBehaviour {
     }
 
     public void saveTime() {
-        if (PlayerPrefs.HasKey("Highscore")) {
-            if (PlayerPrefs.GetInt("Highscore") < time) {
-                PlayerPrefs.SetInt("Highscore", time);
+        PlayerPrefs.SetInt("lastTime", time);
+        MapData data = Maps.getMapScene(PlayerPrefs.GetString("currentMap"));
+        string bestTimeName = data.getMapBestTimeName();
+
+        if (PlayerPrefs.HasKey(bestTimeName)) {
+            if (PlayerPrefs.GetInt(bestTimeName) > time) {
+                PlayerPrefs.SetInt(bestTimeName, time);
                 return;
             }         
         }
-        PlayerPrefs.SetInt("Highscore", time);
     }
 }

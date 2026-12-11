@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour {
 
@@ -14,6 +15,11 @@ public class GameManager : MonoBehaviour {
 
     private static bool raceStarted = false;
     private static bool raceEnded = false;
+
+    private void Start() {
+        raceStarted = false;
+        raceEnded = false;
+    }
 
     // Returns if the race has Started
     public static bool hasRaceStarted() {
@@ -44,6 +50,7 @@ public class GameManager : MonoBehaviour {
         raceEnded = true;
         Time.timeScale = 0;
         FindFirstObjectByType<TimeManager>().saveTime();
+        SceneManager.LoadScene("WinScreen", LoadSceneMode.Single);
     }
 
     // Uppdates the checkpoints text
