@@ -30,11 +30,13 @@ public class MapSelection : MonoBehaviour {
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
+        // Registers the button funktions
         backButton.onClick.AddListener(back);
         selectMapButton.onClick.AddListener(startRace);
         nextMapButton.onClick.AddListener(loadNextMap);
         previosMapButton.onClick.AddListener(loadPreviosMap);
 
+        // check the buttons for more maps
         if (mapIndex == Maps.GetMaps().Count - 1) {
             nextMapButton.interactable = false;
         }
@@ -50,36 +52,47 @@ public class MapSelection : MonoBehaviour {
     }
 
     private void OnEnable() {
+        // loads the first map
         loadMap(mapIndex);
     }
 
     private void loadMap(int index) {
+        // Gets the map data
         MapData mapData = Maps.GetMaps()[index];
 
+        // Sets the map selection map to the image maps
         image.texture = mapData.getImage();
 
         string highscoreTime;
-        if (PlayerPrefs.HasKey("Highscore")) {
+        // Checks if the map has a best time
+        if (PlayerPrefs.HasKey(mapData.getMapBestTimeName())) {
+            // Gets the best time
             highscoreTime = TimeManager.formatTime(PlayerPrefs.GetInt("Highscore"));
         }
         else {
+            // else sets the text to --
             highscoreTime = "--";
         }
         highscoreText.text = highscoreTime;
     }
 
     void loadNextMap() {
+        // Check if the current maps is the last one
         if (mapIndex + 1 == Maps.GetMaps().Count) {
             nextMapButton.interactable = false;
             return;
         }
+
+        // Loads the next map data
         mapIndex++;
         loadMap(mapIndex);
 
+        // Checks if the is more maps
         if (mapIndex == Maps.GetMaps().Count -1) {
             nextMapButton.interactable = false;
         }
-        print(mapIndex);
+        
+        // Checks if the are any previos maps
         if (mapIndex - 1 == -1) {
             previosMapButton.interactable = false;
         }
@@ -89,29 +102,36 @@ public class MapSelection : MonoBehaviour {
     }
 
     void loadPreviosMap() {
+        // Checks if the map is the first map
         if (mapIndex - 1 == -1) {
-            nextMapButton.interactable = false;
+            previosMapButton.interactable = false;
             return;
         }
+
+        // Load the previos map data
         mapIndex--;
         loadMap(mapIndex);
 
+        // Checks if there are any more maps
         if (mapIndex == Maps.GetMaps().Count - 1) {
             nextMapButton.interactable = false;
         }
         else {
             nextMapButton.interactable = true;
         }
+        // Checks if there is any more previos maps
         if (mapIndex - 1 == -1) {
             previosMapButton.interactable = false;
         }
     }
 
+    // returns to the start
     void back() {
         gameObject.SetActive(false);
         startMeny.SetActive(true);
     }
 
+    // starts the selected map
     void startRace() {
         SceneManager.LoadScene(Maps.GetMaps()[mapIndex].getMapSceneName(), LoadSceneMode.Single);
         SceneManager.LoadScene("GameUI", LoadSceneMode.Additive);

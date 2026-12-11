@@ -19,7 +19,7 @@ public class Wheel : MonoBehaviour {
         wheelCollider = GetComponent<WheelCollider>();
     }
 
-    // Update is called once per frame
+    // Uppdats the wheel models postion and rotion
     void Update() {
         wheelCollider.GetWorldPose(out position, out rotation);
 

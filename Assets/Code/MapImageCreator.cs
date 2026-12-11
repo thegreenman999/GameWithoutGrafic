@@ -11,6 +11,7 @@ public class MapImageCreator : MonoBehaviour {
         camera = GetComponent<Camera>();
     }
 
+    // Funktion gotten from unity docs
     public Texture2D renderMap() {
         print("rendering image");
 
@@ -21,10 +22,13 @@ public class MapImageCreator : MonoBehaviour {
 
         RenderTexture render = RenderTexture.active;
 
+        // Renders camera
         camera.Render();
 
+        // create a image withe the render textures size
         Texture2D image = new Texture2D(render.width, render.height, render.graphicsFormat, TextureCreationFlags.None);
-
+        
+        // Reads the pixels from the render texture
         image.ReadPixels(new Rect(0, 0, camera.targetTexture.width, camera.targetTexture.height), 0, 0);
         image.Apply();
 

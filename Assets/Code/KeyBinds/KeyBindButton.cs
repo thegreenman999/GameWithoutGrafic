@@ -19,10 +19,12 @@ public class KeyBindButton : MonoBehaviour {
 
     bool rebinding = false;
 
+    // initalation funktion for the KeyBind button
     public void init(KeyBind key) {
         keyBind = key;
         keybindText.text = keyBind.getName();
         updatetext();
+        // Registers the button funtion
         resetButton.onClick.AddListener(reset);
         hotKeyButton.onClick.AddListener(rebind);
 
@@ -33,9 +35,10 @@ public class KeyBindButton : MonoBehaviour {
             return;
         }
 
+        // checks all keys if any is press and sets the keybind to that keycode
         foreach (KeyCode vKey in System.Enum.GetValues(typeof(KeyCode))) {
             if (Input.GetKey(vKey)) {
-                //your code here
+                
                 keyBind.setBind(vKey);
                 updatetext();
                 rebinding = false;
@@ -44,18 +47,20 @@ public class KeyBindButton : MonoBehaviour {
 
     }
 
-
+    // The funtion for toggeling the rebinding action
     void rebind() {
         rebinding = true;
 
         hotKeyButton.GetComponentInChildren<TMP_Text>().text = "Rebinding";
     }
 
+    // Reset funtion for the key
     void reset() {
         keyBind.reset();
         updatetext();
     }
 
+    // Updates the text to the keybind name
     void updatetext() {
         hotKeyButton.GetComponentInChildren<TMP_Text>().text = keyBind.getBind().ToString();
     }

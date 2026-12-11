@@ -17,16 +17,18 @@ public class StartMeny : MonoBehaviour {
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start() {
+        // Registers the buttons funktion
         startButton.onClick.AddListener(start);
         settingsButton.onClick.AddListener(setttings);
     }
 
-
+    // Opens the select map meny
     void start() {
         gameObject.SetActive(false);
         selectMapMeny.SetActive(true);
     }
 
+    // Opens the settings meny
     void setttings() {
         gameObject.SetActive(false);
         settingsMeny.SetActive(true);

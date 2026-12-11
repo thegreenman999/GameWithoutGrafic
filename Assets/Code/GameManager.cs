@@ -15,15 +15,17 @@ public class GameManager : MonoBehaviour {
     private static bool raceStarted = false;
     private static bool raceEnded = false;
 
-
+    // Returns if the race has Started
     public static bool hasRaceStarted() {
         return raceStarted;
     }
 
+    // Returns if the race has ended
     public static bool hasRaceEnded() {
         return raceEnded;
     }
 
+    // Check if the race is started else starts the race
     public static void startRace() {
         if (raceStarted) {
             return;
@@ -33,6 +35,7 @@ public class GameManager : MonoBehaviour {
 
     }
 
+    // Stops the race if there is one
     public static void stopRace() {
         if (!raceStarted) {
             return;
@@ -43,6 +46,7 @@ public class GameManager : MonoBehaviour {
         FindFirstObjectByType<TimeManager>().saveTime();
     }
 
+    // Uppdates the checkpoints text
     private void Update() {
         CheckPointManager checkPointManager = FindFirstObjectByType<CheckPointManager>();
 
@@ -51,6 +55,7 @@ public class GameManager : MonoBehaviour {
         checkpointsText.text = checkPointManager.getNextCheckpoint() + "/" + finish.getIndex();
     }
 
+    // Displays that there is a checkpoint missing
     public void MissingCheckpointDisplay(bool enable) {
         missingCheckpoint.gameObject.SetActive(enable);
     }
