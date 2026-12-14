@@ -18,30 +18,24 @@ public static class Maps {
 
     // Returns the map with the that name
     public static MapData getMapScene(string sceneName) {
-        MapData data = null;
-
         foreach (MapData map in mapdata) {
             if (map.getMapSceneName() == sceneName) {
-                data = map;
-                break;
+                return map;
             }
         }
 
-        return data;
+        return null;
     }
 
     // Returns the map with the that scenename
     public static MapData getMap(string name) {
-        MapData data = null;
-
         foreach (MapData map in mapdata) {
             if (map.getMapName() == name) {
-                data = map;
-                break;
+                return map;
             }
         }
 
-        return data;
+        return null;
     }
 
 

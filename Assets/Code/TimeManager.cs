@@ -53,5 +53,8 @@ public class TimeManager : MonoBehaviour {
                 return;
             }         
         }
+        else {
+            PlayerPrefs.SetInt(bestTimeName, time);
+        }
     }
 }

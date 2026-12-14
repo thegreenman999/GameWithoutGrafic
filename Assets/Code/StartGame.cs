@@ -17,7 +17,10 @@ public class StartGame : MonoBehaviour {
 
     // adds a count down before the race starts
     IEnumerator startGame() {
-        yield return new WaitForSecondsRealtime(5);
+        startingText.text = "5";
+        yield return new WaitForSecondsRealtime(1);
+        startingText.text = "4";
+        yield return new WaitForSecondsRealtime(1);
         startingText.text = "3";
         yield return new WaitForSecondsRealtime(1);
         startingText.text = "2";
@@ -30,6 +33,6 @@ public class StartGame : MonoBehaviour {
         Time.timeScale = 1;
         GameManager.startRace();
         yield return new WaitForSecondsRealtime(2);
-        startingText.text = "";
+        startingText.gameObject.SetActive(false);
     }
 }

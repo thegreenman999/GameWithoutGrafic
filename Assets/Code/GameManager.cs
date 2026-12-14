@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour {
     private TMP_Text checkpointsText;
 
     [SerializeField]
-    private TMP_Text missingCheckpoint;
+    private GameObject missingCheckpoint;
 
     private static bool raceStarted = false;
     private static bool raceEnded = false;

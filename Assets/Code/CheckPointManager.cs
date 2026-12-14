@@ -54,4 +54,12 @@ public class CheckPointManager : MonoBehaviour {
             return true;
         }
     }
+
+    public Vector3 getCheckpointPos() {
+        Checkpoint checkpoint = checkpoints.ElementAt<Checkpoint>(0);
+        print(transform.forward);
+        Vector3 pos = checkpoint.transform.position - transform.forward;
+
+        return pos; 
+    }
 }

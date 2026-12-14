@@ -624,8 +624,10 @@ MonoBehaviour:
   maps:
   - mapName: GravelRoad
     mapSceneName: GravalRoad
+    mapBestTimeName: GravalRoadBestTime
   - mapName: TestMap
     mapSceneName: SampleScene
+    mapBestTimeName: SampleSceneBestTime
 --- !u!1 &1744133319
 GameObject:
   m_ObjectHideFlags: 0

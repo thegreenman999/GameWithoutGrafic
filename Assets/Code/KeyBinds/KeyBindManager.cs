@@ -10,7 +10,8 @@ public static class KeyBindManager {
         new KeyBind(KeyCode.S, "break"),
         new KeyBind(KeyCode.A, "left"),
         new KeyBind(KeyCode.D, "right"),
-        new KeyBind(KeyCode.Space, "handbreak")
+        new KeyBind(KeyCode.Space, "handbreak"),
+        new KeyBind(KeyCode.Escape, "pause")
     };
 
     // Returns the list of KeyBinds
