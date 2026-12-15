@@ -1,25 +1,16 @@
 using UnityEngine;
 
-public class FinishLine : MonoBehaviour {
+public class FinishLine : Checkpoint {
 
-    [SerializeField]
-    int finishIndex;
-    
     // Checks if the player has the last checkpoint and stop the race
     public void checkFinish(GameObject car) {
 
         CheckPointManager checkPointManager = car.GetComponent<CheckPointManager>();
 
 
-        if (finishIndex == checkPointManager.getNextCheckpoint()) {
+        if (getIndex() == checkPointManager.getNextCheckpoint()) {
             GameManager.stopRace();
         }
     }
-
-    // Returns the index of the finish line
-    public int getIndex() {
-        return finishIndex;
-    }
-    
 
 }

@@ -17,6 +17,9 @@ public class PauseMeny : MonoBehaviour {
     [SerializeField]
     Button ExitButton;
 
+    [SerializeField]
+    GameObject pauseMeny;
+
     bool active = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,30 +32,44 @@ public class PauseMeny : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if (Input.GetKey(KeyBindManager.getKeyCode("pause")) && !active) {
-            gameObject.SetActive(true);
+        // Checks if the pause keybind is true and the meny is not active
+        if (Input.GetKeyDown(KeyBindManager.getKeyCode("pause")) && !active) {
+            pauseMeny.SetActive(true);
             Time.timeScale = 0;
             active = true;
         }
-        else if (Input.GetKey(KeyBindManager.getKeyCode("pause")) && active) {
-            gameObject.SetActive(false);
-            Time.timeScale = 1;
-            active = false;
+        // Checks if the pause keybind is true and the meny is active
+        else if (Input.GetKeyDown(KeyBindManager.getKeyCode("pause")) && active) {
+            resume();
         }
     }
 
+    // Sets timescale to 1 and deactivates the meny
     void resume() {
-        gameObject.SetActive(false);
+        pauseMeny.SetActive(false);
         Time.timeScale = 1;
         active = false;
     }
 
     void respawn() {
-        
+        CheckPointManager manager = FindFirstObjectByType<CheckPointManager>();
+
+        manager.setCarRespawned(manager.gameObject);
+        resume();
     }
+
+    // Resets the map by reloading the scenes for the race
     void reset() {
-        
+        MapData data = Maps.getMapScene(PlayerPrefs.GetString("currentMap"));
+
+        SceneManager.LoadScene(data.getMapSceneName());
+        foreach (string scene in data.getExtraScenes())
+        {
+            SceneManager.LoadScene(scene, LoadSceneMode.Additive);
+        }
     }
+
+    // Exits the Race by loading the startmeny
     void exit() {
         SceneManager.LoadScene("StartMeny", LoadSceneMode.Single);
     }

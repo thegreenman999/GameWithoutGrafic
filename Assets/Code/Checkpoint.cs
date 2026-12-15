@@ -3,11 +3,11 @@ using UnityEngine;
 public class Checkpoint : MonoBehaviour {
 
     [SerializeField]
-    private int checkpointIndex;
+    private int index;
     
     // Returns the index
     public int getIndex() {
-        return checkpointIndex;
+        return index;
     }
 
 }

@@ -133,8 +133,12 @@ public class MapSelection : MonoBehaviour {
 
     // starts the selected map
     void startRace() {
-        SceneManager.LoadScene(Maps.GetMaps()[mapIndex].getMapSceneName(), LoadSceneMode.Single);
-        PlayerPrefs.SetString("currentMap", Maps.GetMaps()[mapIndex].getMapSceneName());
-        SceneManager.LoadScene("GameUI", LoadSceneMode.Additive);
+        MapData data = Maps.GetMaps()[mapIndex];
+
+        SceneManager.LoadScene(data.getMapSceneName(), LoadSceneMode.Single);
+        PlayerPrefs.SetString("currentMap", data.getMapSceneName());
+        foreach (string scene in data.getExtraScenes()) {
+            SceneManager.LoadScene(scene, LoadSceneMode.Additive);
+        }
     }
 }

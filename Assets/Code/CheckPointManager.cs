@@ -11,15 +11,17 @@ public class CheckPointManager : MonoBehaviour {
     List<Checkpoint> checkpoints;
 
     private void OnTriggerEnter(Collider other) {
+        // If finishline check if it can finnish
+        FinishLine finishLine = other.GetComponent<FinishLine>();
+        if (finishLine != null) {
+            // If it is the finish it checks last checkpoint
+            finishLine.checkFinish(this.gameObject);
+            return;
+        }
+
         // Gets the collider is a checkpoint
         Checkpoint checkpoint = other.GetComponent<Checkpoint>();
         if (checkpoint == null) {
-            // If not, checks if it is the finish line
-            FinishLine finishLine = other.GetComponent<FinishLine>();
-            if (finishLine != null) {
-                // If it is the finish it checks last checkpoint
-                finishLine.checkFinish(this.gameObject);
-            }
             return;
         }
 
@@ -46,7 +48,11 @@ public class CheckPointManager : MonoBehaviour {
 
     // Checks if the checkpoint is the first need to get
     private bool checkCheckpoint(Checkpoint checkpoint) {
+        // checks if the checkpoint is index 0 
         if (checkpoint == checkpoints.ElementAt<Checkpoint>(0)) {
+            return false;
+        }
+        if (checkpoint == checkpoints.ElementAt<Checkpoint>(1)) {
             checkpoints.RemoveAt(0);
             return false;
         }
@@ -55,11 +61,14 @@ public class CheckPointManager : MonoBehaviour {
         }
     }
 
-    public Vector3 getCheckpointPos() {
+    public void setCarRespawned(GameObject car) {
         Checkpoint checkpoint = checkpoints.ElementAt<Checkpoint>(0);
-        print(transform.forward);
+        print(checkpoint.transform);
         Vector3 pos = checkpoint.transform.position - transform.forward;
-
-        return pos; 
+        car.transform.position = pos;
+        car.transform.rotation = checkpoint.transform.rotation;
+        car.GetComponentInParent<Rigidbody>().linearVelocity = new Vector3(0,0,0);
+        print(pos);
+        
     }
 }

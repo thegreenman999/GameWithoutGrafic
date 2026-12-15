@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 // Data stored for the maps
@@ -15,6 +17,9 @@ public class MapData {
     [SerializeField]
     string mapBestTimeName;
 
+    [SerializeField]
+    List<string> extraScenes;
+
     Texture2D image;
 
     public string getMapName() {
@@ -27,6 +32,10 @@ public class MapData {
 
     public string getMapBestTimeName() {
         return mapBestTimeName;
+    }
+
+    public List<string> getExtraScenes() {
+        return extraScenes;
     }
 
     public Texture2D getImage() {
