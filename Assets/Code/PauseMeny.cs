@@ -33,7 +33,7 @@ public class PauseMeny : MonoBehaviour {
     // Update is called once per frame
     void Update() {
         // Checks if the pause keybind is true and the meny is not active
-        if (Input.GetKeyDown(KeyBindManager.getKeyCode("pause")) && !active) {
+        if (Input.GetKeyDown(KeyBindManager.getKeyCode("pause")) && !active && GameManager.hasRaceStarted()) {
             pauseMeny.SetActive(true);
             Time.timeScale = 0;
             active = true;
