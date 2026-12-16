@@ -627,11 +627,6 @@ MonoBehaviour:
     mapBestTimeName: GravalRoadBestTime
     extraScenes:
     - GameUI
-  - mapName: TestMap
-    mapSceneName: SampleScene
-    mapBestTimeName: SampleSceneBestTime
-    extraScenes:
-    - GameUI
 --- !u!1 &1744133319
 GameObject:
   m_ObjectHideFlags: 0
